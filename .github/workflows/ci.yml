@@ -16,6 +16,10 @@ on:
   push:
     branches: [develop, main]
 
+# Read-only token: the job parses, tests and downloads; it never writes.
+permissions:
+  contents: read
+
 jobs:
   test:
     name: formula + bump script
