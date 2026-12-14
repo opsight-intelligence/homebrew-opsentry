@@ -1,0 +1,7 @@
+{
+  "commands": [
+    {"name": "ruby-syntax", "run": "ruby -c Formula/opsentry.rb", "timeout_s": 60},
+    {"name": "pytest", "run": "python3 -m pytest tests/ -q", "timeout_s": 300},
+    {"name": "ruff", "run": "ruff check scripts tests", "timeout_s": 120}
+  ]
+}

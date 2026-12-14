@@ -11,6 +11,18 @@ given formula installs is recorded in each entry below and lives in
 
 ## [Unreleased]
 
+### Fixed
+- `opsentry update` works for Homebrew installs. It ran the repository's `update.sh`, which does `git pull` and
+  fails because the Cellar's `libexec` is not a git checkout. It now runs `brew upgrade opsentry` and then
+  `opsentry install`; the help text and README say so, and the formula test checks it.
+- The formula's header comments describe what it installs (the public opsentry repository), not a vague
+  "community repo". (The tap had no `ai-guardrails` reference left; that stale name was in opsentry's own scripts
+  and is fixed there.)
+- CHANGELOG compare links include 0.2.3 and 0.2.4.
+
+### Added
+- `SECURITY.md`, `.claude/harness.json`; `.loop/` is ignored. CI runs with a read-only `permissions` block.
+
 ## [0.2.4] - 2026-11-17
 
 ### Added
@@ -107,7 +119,9 @@ given formula installs is recorded in each entry below and lives in
 ### Added
 - Initial Homebrew formula packaging OpSentry 1.7.0.
 
-[Unreleased]: https://github.com/opsight-intelligence/homebrew-opsentry/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/opsight-intelligence/homebrew-opsentry/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/opsight-intelligence/homebrew-opsentry/compare/v0.2.3...v0.2.4
+[0.2.3]: https://github.com/opsight-intelligence/homebrew-opsentry/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/opsight-intelligence/homebrew-opsentry/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/opsight-intelligence/homebrew-opsentry/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/opsight-intelligence/homebrew-opsentry/compare/v0.1.3...v0.2.0
