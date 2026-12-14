@@ -201,7 +201,7 @@ class TestEndToEnd:
             "--version-file": str(tap / "VERSION"),
             "--changelog": str(tap / "CHANGELOG.md"),
             "--current": _pinned_tag(REAL_FORMULA),
-            "--latest": "v1.9.0",
+            "--latest": "v99.0.0",
             "--sha256": SHA_A,
             "--today": "2026-08-03",
         }
@@ -212,7 +212,7 @@ class TestEndToEnd:
     def test_all_three_files_are_updated_together(self, tap):
         assert self._run(tap) == 0
         formula = (tap / "Formula" / "opsentry.rb").read_text(encoding="utf-8")
-        assert _pinned_tag(formula) == "v1.9.0"
+        assert _pinned_tag(formula) == "v99.0.0"
         assert _pinned_sha(formula) == SHA_A
         assert (tap / "VERSION").read_text(encoding="utf-8").strip() == "0.1.4"
         assert "## [0.1.4]" in (tap / "CHANGELOG.md").read_text(encoding="utf-8")
