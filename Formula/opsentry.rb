@@ -1,21 +1,22 @@
 # Homebrew formula for OpSentry
 # To use: brew tap opsight-intelligence/opsentry && brew install opsentry
 #
-# This formula installs the OpSentry CLI wrapper + all guardrail scripts
-# from the community repo. After install, run: opsentry install
+# This formula installs a thin opsentry wrapper and the hooks, rules and scripts
+# of the public opsentry repository (github.com/opsight-intelligence/opsentry).
+# After install, run: opsentry install
 
 class Opsentry < Formula
   desc "AI agent security guardrails for engineering teams"
   homepage "https://github.com/opsight-intelligence/opsentry"
-  url "https://github.com/opsight-intelligence/opsentry/archive/refs/tags/v1.8.9.tar.gz"
-  sha256 "a24f151113727a9c5b8c3a7659df6a5afe614d8e3c61dc41d0b11db26e482736"
+  url "https://github.com/opsight-intelligence/opsentry/archive/refs/tags/v1.9.0.tar.gz"
+  sha256 "37d7971f6eae0131710b45c96a6a90dda9e5dc7448c66434dfd8eeb21d316dea"
   license "Apache-2.0"
 
   depends_on "jq"
   depends_on "python@3.11"
 
   def install
-    # Install the entire community repo tree into libexec. Scripts inside
+    # Install the entire opsentry repository tree into libexec. Scripts inside
     # resolve their own SCRIPT_DIR relative to their own location, so
     # nothing needs to be rewritten after install.
     libexec.install Dir["*"]
@@ -38,7 +39,12 @@ class Opsentry < Formula
           exec bash "$OPSENTRY_LIBEXEC/opsentry/verify.sh" "$@"
           ;;
         update)
-          exec bash "$OPSENTRY_LIBEXEC/opsentry/update.sh" "$@"
+          # libexec is not a git checkout, so the repository's update.sh
+          # (git pull) cannot work here. Upgrade through Homebrew instead,
+          # then re-install the guardrails from the new version.
+          echo "Updating through Homebrew: brew upgrade opsentry && opsentry install"
+          brew upgrade opsentry
+          exec "#{HOMEBREW_PREFIX}/bin/opsentry" install "$@"
           ;;
         patrol)
           exec bash "$OPSENTRY_LIBEXEC/opsentry/patrol.sh" "$@"
@@ -58,7 +64,7 @@ class Opsentry < Formula
             "Commands:" \\
             "  install    Install guardrails to ~/.claude/" \\
             "  verify     Verify installation integrity" \\
-            "  update     Pull the latest version and re-install" \\
+            "  update     brew upgrade opsentry, then re-install" \\
             "  patrol     Run the compliance patrol audit" \\
             "  test       Run the hook test suite" \\
             "  --version  Show installed version" \\
@@ -79,5 +85,7 @@ class Opsentry < Formula
     assert_match(/^\d+\.\d+\.\d+$/, shell_output("#{bin}/opsentry --version").strip)
     # Verify the help text mentions the install subcommand.
     assert_match "install", shell_output("#{bin}/opsentry --help")
+    # `update` goes through Homebrew, not git.
+    assert_match "brew upgrade opsentry", shell_output("#{bin}/opsentry --help")
   end
 end

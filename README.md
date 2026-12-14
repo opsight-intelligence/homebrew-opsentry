@@ -14,7 +14,7 @@ brew install opsentry
 ```bash
 opsentry install   # Install guardrails to ~/.claude/
 opsentry verify    # Verify installation integrity
-opsentry update    # Pull the latest version and re-install
+opsentry update    # brew upgrade opsentry, then re-install the guardrails
 opsentry patrol    # Run the compliance patrol audit
 opsentry test      # Run the hook test suite
 opsentry --version # Show the installed version
