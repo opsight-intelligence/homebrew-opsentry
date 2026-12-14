@@ -11,6 +11,10 @@ given formula installs is recorded in each entry below and lives in
 
 ## [Unreleased]
 
+### Changed
+
+- Formula points at opsentry v1.9.1 (escape-built filenames blocked, block-log audit reports incomplete lines and a missing log).
+
 ## [0.3.0] - 2026-12-14
 
 ### Changed
