@@ -11,6 +11,11 @@ given formula installs is recorded in each entry below and lives in
 
 ## [Unreleased]
 
+### Changed
+
+- Formula points at opsentry v1.9.0 (block-log PII masking and escape-sequence hardening).
+- End-to-end bump tests target a far-future tag, so they keep passing once the formula reaches a release.
+
 ### Fixed
 - `opsentry update` works for Homebrew installs. It ran the repository's `update.sh`, which does `git pull` and
   fails because the Cellar's `libexec` is not a git checkout. It now runs `brew upgrade opsentry` and then
