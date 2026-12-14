@@ -11,6 +11,8 @@ given formula installs is recorded in each entry below and lives in
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
 ### Changed
 
 - Formula points at opsentry v1.9.0 (block-log PII masking and escape-sequence hardening).
