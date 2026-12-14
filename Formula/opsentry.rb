@@ -8,8 +8,8 @@
 class Opsentry < Formula
   desc "AI agent security guardrails for engineering teams"
   homepage "https://github.com/opsight-intelligence/opsentry"
-  url "https://github.com/opsight-intelligence/opsentry/archive/refs/tags/v1.9.0.tar.gz"
-  sha256 "37d7971f6eae0131710b45c96a6a90dda9e5dc7448c66434dfd8eeb21d316dea"
+  url "https://github.com/opsight-intelligence/opsentry/archive/refs/tags/v1.9.1.tar.gz"
+  sha256 "7f51063333eaf388c3a48875e4a519102d71cd9779a52758e3e612755caf7ff0"
   license "Apache-2.0"
 
   depends_on "jq"
